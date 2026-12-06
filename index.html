@@ -2,10 +2,100 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>George Gengzhi | Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bridges &amp; Bytes | George Gengzhi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Playfair+Display:wght@700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/style.css">
 </head>
 <body>
-    <h1>George Gengzhi</h1>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="container header-layout">
+            <a href="index.html"><img class="logo" src="images/logo.png" alt="Bridges &amp; Bytes home"></a>
+            <nav class="desktop-nav" aria-label="Main navigation">
+                <a href="index.html" aria-current="page">Home</a>
+                <a href="skills.html">Skills</a>
+                <a href="global.html">Global</a>
+            </nav>
+            <details class="mobile-menu">
+                <summary>Menu</summary>
+                <nav aria-label="Main navigation">
+                <a href="index.html" aria-current="page">Home</a>
+                <a href="skills.html">Skills</a>
+                <a href="global.html">Global</a>
+                </nav>
+            </details>
+        </div>
+    </header>
+    <main id="main">
+        <section class="hero">
+            <div class="container hero-layout">
+                <div>
+                    <h1>Building technology.<br><span>Bridging cultures.</span></h1>
+                    <p>I'm George Gengzhi, a Computer Science student who builds practical software.</p>
+                    <div class="actions">
+                        <a class="button" href="skills.html">See my skills</a>
+                        <a class="button button-outline" href="global.html">My story</a>
+                    </div>
+                </div>
+                <img src="images/hero.jpg" alt="A laptop showing code under a gold bridge on a navy background." width="1200" height="900">
+            </div>
+        </section>
+
+        <section class="section container">
+            <h2>Two worlds, one goal</h2>
+            <p>I'm a Computer Science major at BYU-Idaho. I build tools in Python, I founded a nonprofit, and my goal is to become a U.S. diplomat.</p>
+        </section>
+
+        <div class="card-section">
+            <div class="section container card-grid">
+                <article class="card">
+                    <img src="images/card-projects.png" alt="The Outlook Email Sender app with fields for recipients, subject, message, and attachment." width="1000" height="700" loading="lazy">
+                    <div class="card-content">
+                        <h3>Skill Highlights</h3>
+                        <a href="skills.html">See my skills and projects <span aria-hidden="true">→</span></a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="images/card-global.jpg" alt="Layered navy mountains with a gold sun." width="900" height="500" loading="lazy">
+                    <div class="card-content">
+                        <h3>Global &amp; Leadership</h3>
+                        <a href="global.html">Read my story <span aria-hidden="true">→</span></a>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <ul class="section container stats">
+            <li><strong>2</strong> Languages spoken</li>
+            <li><strong>1</strong> Nonprofit founded</li>
+            <li><strong>10</strong> GitHub projects</li>
+        </ul>
+
+        <section class="contact" id="contact">
+            <div class="section container">
+                <h2>Let's connect</h2>
+                <p>Have an internship or a project in mind? Send me a message.</p>
+                <div class="actions">
+                    <a class="button" href="mailto:g34574321@gmail.com">Email me</a>
+                    <a class="button button-outline" href="https://github.com/577905141">GitHub</a>
+                    <a class="button button-outline" href="https://www.linkedin.com/in/george-gengzhi-b368802b1/">LinkedIn</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="container footer-layout">
+            <p>© 2026 George Gengzhi <span aria-hidden="true">|</span> Idaho Falls, ID</p>
+            <a href="mailto:g34574321@gmail.com">g34574321@gmail.com</a>
+            <nav aria-label="Footer navigation">
+                <a href="index.html" aria-current="page">Home</a>
+                <a href="skills.html">Skills</a>
+                <a href="global.html">Global</a>
+            </nav>
+        </div>
+    </footer>
 </body>
 </html>

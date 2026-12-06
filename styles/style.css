@@ -1,0 +1,160 @@
+:root {
+    --navy: #1b2a4a;
+    --paper: #f7f7f2;
+    --gold: #c9a227;
+    --teal: #2a9d8f;
+    --border: #dbe1eb;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--navy);
+    font: 1rem/1.6 Inter, Arial, sans-serif;
+}
+
+h1, h2, h3 {
+    margin: 0 0 0.65em;
+    font-family: "Playfair Display", Georgia, serif;
+    line-height: 1.15;
+}
+
+h1 { font-size: clamp(2rem, 4.8vw, 3.5rem); }
+h2 { font-size: clamp(1.55rem, 3.5vw, 2.4rem); }
+h3 { font-size: 1.45rem; }
+p { margin: 0 0 1em; max-width: 64ch; }
+p:last-child { margin-bottom: 0; }
+a { color: inherit; text-underline-offset: 0.2em; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }
+img { display: block; max-width: 100%; height: auto; }
+
+.container { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+.section { padding-block: clamp(2rem, 5vw, 4rem); }
+
+.skip-link {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 2;
+    padding: 0.5rem 1rem;
+    color: var(--navy);
+    background: white;
+    transform: translateY(-150%);
+}
+.skip-link:focus { transform: none; }
+
+.site-header, .card-section { background: white; }
+.header-layout {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 5.5rem;
+}
+.logo { width: clamp(9rem, 26vw, 17rem); }
+.desktop-nav, .site-footer nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+.desktop-nav a, .mobile-menu a { padding: 0.45rem 0; text-decoration: none; }
+.desktop-nav a:hover, .desktop-nav a[aria-current="page"],
+.mobile-menu a:hover, .mobile-menu a[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-decoration-thickness: 3px;
+}
+.mobile-menu { display: none; }
+
+.hero, .contact { background: var(--navy); color: white; }
+.hero-layout {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    align-items: center;
+    gap: 2rem;
+    padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+.hero h1 span { color: var(--gold); }
+.hero img { width: 100%; border-radius: 0.75rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+.button {
+    display: inline-block;
+    padding: 0.6rem 1.35rem;
+    border: 1px solid var(--gold);
+    border-radius: 99rem;
+    background: var(--gold);
+    color: var(--navy);
+    font-weight: 700;
+    text-decoration: none;
+}
+.button:hover { background: #e0bc43; }
+.button-outline { background: transparent; color: white; border-color: currentColor; }
+.button-outline:hover { background: white; color: var(--navy); }
+
+.card-grid, .stats { display: grid; gap: 1.25rem; }
+.card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card { overflow: hidden; border: 1px solid var(--border); border-radius: 0.85rem; background: white; }
+.card > img { width: 100%; aspect-ratio: 2.65; object-fit: cover; }
+.card-content { padding: 1.25rem; }
+.card-content a { color: #785b00; font-weight: 600; }
+
+.stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-block: 0;
+    padding-inline: 0;
+    list-style: none;
+}
+.stats li {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 0.85rem;
+    background: white;
+    text-align: center;
+}
+.stats strong { color: #16796d; font: 700 2rem "Playfair Display", Georgia, serif; }
+
+.contact { text-align: center; }
+.contact p { margin-inline: auto; }
+.contact .actions { justify-content: center; }
+.page-banner { width: 100%; max-height: 23rem; object-fit: cover; }
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0;
+    list-style: none;
+}
+.tags li { padding: 0.2rem 0.7rem; border-radius: 99rem; background: #e0f1ee; color: #196b61; }
+
+.site-footer { background: #121d31; color: #e1e7f1; font-size: 0.875rem; }
+.footer-layout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem 1.2rem;
+    padding-block: 1.25rem;
+}
+.site-footer p { margin: 0; }
+
+@media (max-width: 43rem) {
+    .header-layout { min-height: 4.25rem; }
+    .desktop-nav { display: none; }
+    .mobile-menu { display: block; }
+    .mobile-menu summary { cursor: pointer; padding: 0.5rem; font-weight: 600; }
+    .mobile-menu nav {
+        position: absolute;
+        z-index: 1;
+        top: 100%;
+        right: 0;
+        display: grid;
+        min-width: 9rem;
+        padding: 0.5rem 1rem;
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 0.5rem;
+    }
+    .hero-layout, .card-grid, .stats { grid-template-columns: 1fr; }
+    .stats li { grid-template-columns: 2.5rem 1fr; align-items: center; text-align: left; }
+}
